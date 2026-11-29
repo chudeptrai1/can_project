@@ -1,0 +1,14 @@
+{
+    "C_Cpp.errorSquiggles": "disabled",
+    "makefile.makePath": "make",
+    "makefile.makeDirectory": "${workspaceFolder}/Debug",
+    "makefile.makefilePath": "${workspaceFolder}/Debug/makefile",
+    "makefile.configureOnOpen": false,
+    "makefile.configurations": [
+        {
+            "name": "Debug",
+            "makeArgs": ["-j4", "all"]
+        }
+    ]
+
+}
