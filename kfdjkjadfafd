@@ -1,0 +1,54 @@
+ .cproject                                        |   174 [32m+[m
+ .embedder/bootstrap-context-prod.enc             |   Bin [31m0[m -> [32m3892[m bytes
+ .embedder/lsp.json                               |   252 [32m+[m
+ .embedder/svd-cache/STM32F103xx.json             | 36881 [32m+++++++++++++++++++++[m
+ .embedder/svd-cache/index.json                   |     5 [32m+[m
+ .gitignore                                       |    36 [32m+[m
+ .project                                         |    31 [32m+[m
+ .settings/com.st.stm32cube.ide.mcu.sfrview.prefs |     2 [32m+[m
+ .settings/language.settings.xml                  |    25 [32m+[m
+ .settings/org.eclipse.cdt.core.prefs             |     6 [32m+[m
+ .settings/org.eclipse.core.resources.prefs       |     2 [32m+[m
+ .vscode/launch.json                              |    24 [32m+[m
+ .vscode/settings.json                            |    14 [32m+[m
+ .vscode/tasks.json                               |    19 [32m+[m
+ 11_systick_delay Debug.launch                    |    89 [32m+[m
+ 12_timers Debug.launch                           |    90 [32m+[m
+ 13_output_compare Debug.launch                   |    89 [32m+[m
+ 14_input_capture Debug.launch                    |    90 [32m+[m
+ 15_input_interrupt Debug.launch                  |    89 [32m+[m
+ 16_uart_interrupt Debug.launch                   |    90 [32m+[m
+ 20_uart_tx_dma Debug.launch                      |    89 [32m+[m
+ 22_spi_LIS2DW12 Debug.launch                     |    89 [32m+[m
+ 2_gpio_output Debug.launch                       |    89 [32m+[m
+ 3_gpio_bsrr Debug.launch                         |    89 [32m+[m
+ 4_gpio_inut Debug.launch                         |    90 [32m+[m
+ 5_uart_tx.launch                                 |    89 [32m+[m
+ 6_uart_printf Debug.launch                       |    89 [32m+[m
+ 7_uart_modular.launch                            |    89 [32m+[m
+ 8_uart_rx.launch                                 |    90 [32m+[m
+ 9_adc.launch                                     |    90 [32m+[m
+ 9_adc_single_conversion Debug.launch             |    89 [32m+[m
+ Inc/adc.h                                        |    12 [32m+[m
+ Inc/exti.h                                       |    10 [32m+[m
+ Inc/sh1106.h                                     |    46 [32m+[m
+ Inc/sh1106_font5x7.h                             |   118 [32m+[m
+ Inc/spi.h                                        |    19 [32m+[m
+ Inc/systick.h                                    |     9 [32m+[m
+ Inc/tim.h                                        |    13 [32m+[m
+ Inc/uart.h                                       |    18 [32m+[m
+ STM32F401RETX_FLASH.ld                           |   188 [32m+[m
+ STM32F401RETX_RAM.ld                             |   188 [32m+[m
+ Src/adc.c                                        |    47 [32m+[m
+ Src/exti.c                                       |    27 [32m+[m
+ Src/main.c                                       |    15 [32m+[m
+ Src/sh1106.c                                     |   205 [32m+[m
+ Src/spi.c                                        |   123 [32m+[m
+ Src/syscalls.c                                   |   176 [32m+[m
+ Src/sysmem.c                                     |    79 [32m+[m
+ Src/system_stm32f4xx.c                           |   747 [32m+[m
+ Src/systick.c                                    |    23 [32m+[m
+ Src/tim.c                                        |    70 [32m+[m
+ Src/uart.c                                       |   165 [32m+[m
+ Startup/startup_stm32f401retx.s                  |   435 [32m+[m
+ 53 files changed, 41723 insertions(+)

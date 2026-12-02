@@ -16,12 +16,19 @@ void spi1_gpio_init(void){
 	/*Enable clock access to GPIOA*/
 	RCC->AHB1ENR |= GPIOA_EN;
 
-	/*Set PA5, 6, 7 mode to alternate function*/
+	/* Set PA5, PA6 and PA7 to alternate function mode. */
+	GPIOA->MODER &= ~((3U<<(5*2)) | (3U<<(6*2)) | (3U<<(7*2)) | (3U<<(9*2)));
 	GPIOA->MODER |= (2U<<(5*2)) |
 				   	(2U<<(6*2)) |
 				 	(2U<<(7*2));
+	/* PA9 is MCP2515 chip select, configured as a GPIO output. */
+	GPIOA->MODER |= (1U<<(9*2));
+	GPIOA->OTYPER &= ~(1U<<9);
+	GPIOA->OSPEEDR |= (2U<<(9*2));
+	GPIOA->ODR |= (1U<<9);
 
-	/*Set PA5, 6, 7 alternate function type to SPI11 (AF05)*/
+	/* Set PA5, 6, 7 alternate function to SPI1 (AF05). */
+	GPIOA->AFR[0] &= ~((0xFU<<20) | (0xFU<<24) | (0xFU<<28));
 	GPIOA->AFR[0] |= (5U<<20) |
 					 (5U<<24) |
 					 (5U<<28);
@@ -55,6 +62,8 @@ void spi1_config(void){
 	SPI1->CR1 |= (1U<<8);
 	SPI1->CR1 |= (1U<<9);
 
+	//Enable peripheral
+	SPI1->CR1 |= (1U<<6);
 
 }
 

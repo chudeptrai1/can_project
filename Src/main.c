@@ -1,14 +1,40 @@
 #include "sh1106.h"
+#include "mcp2515.h"
+#include "spi.h"
+
+/* Watch these globals in the debugger; MCP2515 registers are accessed over SPI. */
+volatile uint8_t g_canstat_after_reset;
+volatile uint8_t g_canstat_after_loopback;
+volatile uint8_t g_canstat_live;
+volatile uint8_t g_canctrl_live;
+volatile uint8_t g_mcp2515_loopback_ok;
 
 int main(void)
 {
-    SH1106_Init();
-    SH1106_SetCursor(0, 0);
-    SH1106_WriteString("Hello STM32!\nToi la meo");
+    // SH1106_Init();
+    // SH1106_SetCursor(0, 0);
+    // SH1106_WriteString("Hello STM32!\nToi la meo");
+    
+    // Initialize SPI
+    spi1_init();
+
+    // Reset MCP2515
+    MCP2515_Reset();
+
+    // MCP2515 holds its state machine in reset for 128 oscillator clocks.
+    for (volatile uint32_t delay = 0; delay < 100000U; ++delay) { }
+
+    g_canstat_after_reset = MCP2515_ReadRegister(CANSTAT);
+
+    // Test the MCP2515 in loopback mode before connecting a CAN bus.
+    g_mcp2515_loopback_ok = MCP2515_SetMode(MCP2515_MODE_LOOPBACK);
+    g_canstat_after_loopback = MCP2515_ReadRegister(CANSTAT);
     
     while(1)
     {
-
+        // Keep polling so g_canstat_live can be watched in the debugger.
+        g_canstat_live = MCP2515_ReadRegister(CANSTAT);
+        g_canctrl_live = MCP2515_ReadRegister(CANCTRL);
     }
     return 0;
 
