@@ -39,8 +39,8 @@ void spi1_config(void){
 	RCC->APB2ENR |= SPI_EN;
 
 	//Set clock to fPCLK/4
-	SPI1->CR1 &= ~(3U<<3);
-	SPI1->CR1 |= (1U<<3);
+	SPI1->CR1 &= ~(7U<<3);
+	SPI1->CR1 |= (4U<<3);
 
 	//Enable full duplex
 	SPI1->CR1 &= ~(1U<<10);
